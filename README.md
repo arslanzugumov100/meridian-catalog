@@ -1,5 +1,7 @@
 # meridian-catalog
 
+> **Кратко.** Объекты СОР/КОР, направления, виды работ и правила года. Формы — представления, а не таблицы.
+
 Directions, work types, objects (SOR/COR) and yearly rules.
 
 Independent repository. Depends on `meridian-platform==0.1.0`; during local
