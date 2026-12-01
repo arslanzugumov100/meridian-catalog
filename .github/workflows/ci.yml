@@ -1,0 +1,39 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: meridian-catalog
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/meridian-platform
+          token: ${{ secrets.PLATFORM_READ_TOKEN }}
+          path: meridian-platform
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.13.10"
+          enable-cache: true
+      - run: uv python install 3.14.4
+        working-directory: meridian-catalog
+      - run: uv sync --dev --frozen
+        working-directory: meridian-catalog
+      - run: uv run ruff check .
+        working-directory: meridian-catalog
+      - run: uv run ruff format --check .
+        working-directory: meridian-catalog
+      - run: uv run mypy src tests
+        working-directory: meridian-catalog
+      - run: uv run pytest -n 8 --dist loadscope
+        working-directory: meridian-catalog
