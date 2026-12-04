@@ -1,0 +1,13 @@
+{
+  "units": [
+    {"code": "km", "name": "километр", "short_name": "км", "sort_order": 10},
+    {"code": "m", "name": "метр", "short_name": "м", "sort_order": 20},
+    {"code": "m2", "name": "квадратный метр", "short_name": "м²", "sort_order": 30},
+    {"code": "m3", "name": "кубический метр", "short_name": "м³", "sort_order": 40},
+    {"code": "sht", "name": "штука", "short_name": "шт.", "sort_order": 50},
+    {"code": "kompl", "name": "комплект", "short_name": "компл.", "sort_order": 60},
+    {"code": "t", "name": "тонна", "short_name": "т", "sort_order": 70},
+    {"code": "pm", "name": "погонный метр", "short_name": "п.м.", "sort_order": 80},
+    {"code": "hour", "name": "человеко-час", "short_name": "чел.-ч", "sort_order": 90}
+  ]
+}
