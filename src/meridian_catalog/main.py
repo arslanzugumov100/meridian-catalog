@@ -27,6 +27,7 @@ app: FastAPI = create_app(
     title="Meridian Catalog Service",
     lifespan=lifespan,
     readiness=check_database,
+    require_service_token=True,
 )
 app.include_router(router)
 app.include_router(directions_router)
