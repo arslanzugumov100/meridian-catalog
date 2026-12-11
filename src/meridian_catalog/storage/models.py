@@ -93,7 +93,7 @@ class CatalogObject(Base):
     __tablename__ = "catalog_object"
     __table_args__ = {"schema": SCHEMA}  # noqa: RUF012
 
-    id: Mapped[uuid.UUID] = mapped_column(Uuid(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    id: Mapped[uuid.UUID] = mapped_column(Uuid(as_uuid=True), primary_key=True, default=uuid.uuid7)
     external_id: Mapped[str | None] = mapped_column(String(64), index=True)
     inventory_number: Mapped[str] = mapped_column(String(32), unique=True, index=True)
     name: Mapped[str] = mapped_column(String(1000))
