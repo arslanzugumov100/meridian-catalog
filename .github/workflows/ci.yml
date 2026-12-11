@@ -35,5 +35,5 @@ jobs:
         working-directory: meridian-catalog
       - run: uv run mypy src tests
         working-directory: meridian-catalog
-      - run: uv run pytest -n 8 --dist loadscope
+      - run: uv run pytest -n 8 --dist loadscope --cov=src --cov-fail-under=60
         working-directory: meridian-catalog
